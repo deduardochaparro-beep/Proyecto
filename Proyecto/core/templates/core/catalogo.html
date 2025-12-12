@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Librería</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f4; padding: 20px; margin: 0; }
+        
+        
+        .navbar { background: white; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-size: 1.5em; font-weight: bold; color: #333; }
+        .user-menu a { text-decoration: none; color: #555; margin-left: 15px; font-weight: bold; }
+        .btn-login { color: #3498db !important; }
+        .btn-registro { background: #27ae60; color: white !important; padding: 8px 15px; border-radius: 5px; }
+
+        
+   h1 { text-align: center; color: #333; }
+        .grid-libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .tarjeta { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .tarjeta img { width: 100%; height: 350px; object-fit: cover; border-radius: 5px; }
+        .precio { color: #2ecc71; font-weight: bold; font-size: 1.2em; }
+        .btn { display: inline-block; padding: 10px 15px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px; }
+        .agotado { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo"> Su Biblioteca </div>
+        <div class="user-menu">
+            {% if user.is_authenticated %}
+                <span>Hola, {{ user.username }}</span>
+                
+                <a href="{% url 'mis_reservas' %}" style="margin-left: 10px; color: #3498db;">Mis Reservas</a>
+
+                <a href="{% url 'mi_perfil' %}" style="margin-left: 10px; color: #3498db;">Mi Perfil</a>
+                
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background:none; border:none; color:red; cursor:pointer; font-weight:bold; margin-left:10px;">Cerrar Sesión</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-login">Iniciar Sesión</a>
+                <a href="{% url 'registro' %}" class="btn-registro">Registrarse</a> 
+            {% endif %}
+        </div>
+    </div>
+
+    <h1>Catálogo de Libros</h1>
+
+    <div class="grid-libros">
+        {% for libro in libros %}
+            <div class="tarjeta">
+                {% if libro.portada %}
+                    <img src="{{ libro.portada.url }}" alt="{{ libro.titulo }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/250x350" alt="Sin portada">
+                {% endif %}
+                
+                <h3>{{ libro.titulo }}</h3>
+                <p><em>Por: {{ libro.autor }}</em></p>
+                <p class="precio">${{ libro.precio }}</p>
+
+                {% if libro.stock > 0 %}
+                    <a href="{% url 'detalle_libro' libro.id %}" class="btn">Ver Detalles / Reservar</a>
+                {% else %}
+                    <p class="agotado">Agotado</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar {{ libro.titulo }}</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f4f4f4; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; }
+        button { background-color: #28a745; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Reservar: {{ libro.titulo }}</h2>
+    <p>Precio por unidad: ${{ libro.precio }}</p>
+
+    <form method="POST">
+        {% csrf_token %} <label>Tu Nombre Completo:</label>
+        <input type="text" name="nombre" required placeholder="Ej. Juan Pérez">
+        
+        <label>Correo Electrónico:</label>
+        <input type="email" name="email" required placeholder="correo@ejemplo.com">
+        
+        <label>Cantidad a reservar:</label>
+        <input type="number" name="cantidad" value="1" min="1" max="{{ libro.stock }}">
+        
+        <button type="submit">Confirmar Reserva</button>
+    </form>
+    
+    <br>
+    <a href="{% url 'detalle_libro' libro.id %}">Cancelar y volver</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reserva Exitosa</title>
+</head>
+<body style="text-align: center; padding: 50px; font-family: sans-serif;">
+    <h1 style="color: #28a745;">¡Reserva Confirmada!</h1>
+    <p>Gracias <strong>{{ nombre }}</strong>.</p>
+    <p>Has reservado <strong>{{ cantidad }}</strong> unidad(es) del libro: <em>{{ libro.titulo }}</em></p>
+    <br>
+    <a href="{% url 'catalogo' %}">Volver al catálogo</a>
+</body>
+</html>

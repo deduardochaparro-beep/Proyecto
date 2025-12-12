@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Reservas</title>
+    <style>
+        @page { size: letter portrait; margin: 2cm; }
+        body { font-family: Helvetica, sans-serif; font-size: 12px; }
+        h1 { text-align: center; color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background-color: #3498db; color: white; padding: 8px; text-align: left; }
+        td { border-bottom: 1px solid #ddd; padding: 8px; }
+        .footer { position: fixed; bottom: 0; width: 100%; text-align: center; font-size: 10px; color: #777; }
+    </style>
+</head>
+<body>
+    <h1>Reporte de Reservas y Préstamos</h1>
+    <p>Fecha de generación: {% now "d/m/Y H:i" %}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Libro</th>
+                <th>Fecha Pedido</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in reservas %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.nombre }}<br><small>{{ r.email }}</small></td>
+                <td>{{ r.libro.titulo }}</td>
+                <td>{{ r.fecha_creacion|date:"d M Y" }}</td>
+                <td>
+                    {% if r.estado == 'PENDIENTE' %}
+                        <span style="color: red;">Pendiente</span>
+                    {% else %}
+                        <span style="color: green;">Devuelto</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        Sistema de Biblioteca - Reporte generado automáticamente
+    </div>
+</body>
+</html>
